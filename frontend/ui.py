@@ -42,7 +42,10 @@ def setup_page():
     """, unsafe_allow_html=True)
 
 
-                                                                                
+MOBILE = (
+    "(max-width:700px),(max-width:900px) and (orientation:portrait),"
+    "(max-width:1000px) and (max-height:500px)"
+)
 
 FONT = "Inter,'Segoe UI',Arial,sans-serif"
 
@@ -90,10 +93,10 @@ def O(x, y, r, color, sw):
 
 
 def neon_o(x, y, r=33):
-    return (f'<g opacity=".18">{O(x, y, r, "#19bfff", 28)}</g>'               
-            f'<g opacity=".4">{O(x, y, r, "#19bfff", 19)}</g>'                
-            + O(x, y, r, "#27cfff", 12)                                      
-            + O(x, y, r, "#d9faff", 4))                                          
+    return (f'<g opacity=".18">{O(x, y, r, "#19bfff", 28)}</g>'
+            f'<g opacity=".4">{O(x, y, r, "#19bfff", 19)}</g>'
+            + O(x, y, r, "#27cfff", 12)
+            + O(x, y, r, "#d9faff", 4))
 
 
 def logo_mark():
@@ -132,7 +135,7 @@ def img(parts, box, anchor, cls=""):
         + "".join(parts) + "</svg>"
     )
     data = base64.b64encode(svg.encode()).decode()
-    return f'<img src="data:image/svg+xml;base64,{data}" style="position:fixed;{pos(x, y, w, h, anchor)}">'
+    return f'<img class="g-{cls}" src="data:image/svg+xml;base64,{data}" style="position:fixed;{pos(x, y, w, h, anchor)}">'
 
 
 def pos(x, y, w, h, anchor):
@@ -149,8 +152,6 @@ def radio(y, label, w, on):
            '<circle cx="52" cy="%d" r="4.5" fill="#fff"/>') % (y, y)
     return (dot if on else O(52, y, 12, "#8a86a8", 2)) + T(76, y+7, label, 21, w)
 
-
-                                                                                
 
 def T2(x, y, s, size, width, fill="#fff", weight=400):
     return (
@@ -173,40 +174,33 @@ def neon(shape, color, core):
 
 def strike_parts():
     """Winning line: spark charges, comet slashes across, impact burst, X's flare."""
-    x1, y1, x2, y2 = 1419, 209, 970, 547                                    
+    x1, y1, x2, y2 = 1419, 209, 970, 547
     d = f"M{x1} {y1}L{x2} {y2}"
 
     css = (
         '<style>'
         '.sk *{animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:linear}'
         '.sk .fill{transform-box:fill-box;transform-origin:center;opacity:0}'
-                               
         '.sk .beam{stroke-dasharray:100 100;animation-name:draw}'
         '@keyframes draw{0%,12%{stroke-dashoffset:100;opacity:0;animation-timing-function:cubic-bezier(.7,0,.2,1)}'
         '12.5%{opacity:1}30%,82%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}'
-                        
         '.sk .halo{animation-name:halo;opacity:0}'
         '@keyframes halo{0%,28%{opacity:0}32%{opacity:.9}45%,70%{opacity:.35}57%{opacity:.7}82%{opacity:.5}94%,100%{opacity:0}}'
-                                           
         '.sk .head{animation-name:fly;opacity:0}'
         f'@keyframes fly{{0%,12%{{transform:translate(0,0);opacity:0;animation-timing-function:cubic-bezier(.7,0,.2,1)}}'
         f'12.5%{{opacity:1}}30%{{transform:translate({x2-x1}px,{y2-y1}px);opacity:1}}'
         f'36%,100%{{transform:translate({x2-x1}px,{y2-y1}px);opacity:0}}}}'
-                                
         '.sk .charge{animation-name:charge}'
         '@keyframes charge{0%{transform:scale(2.2);opacity:0}11%{transform:scale(.6);opacity:1}17%,100%{transform:scale(.2);opacity:0}}'
-                                          
         '.sk .flash{animation-name:flash}'
         '@keyframes flash{0%,28%{transform:scale(.2);opacity:0}31%{transform:scale(1.5);opacity:1}45%,100%{transform:scale(.8);opacity:0}}'
         '.sk .ring{animation-name:ring}'
         '@keyframes ring{0%,29%{transform:scale(.1);opacity:0;animation-timing-function:ease-out}30%{opacity:1}48%,100%{transform:scale(1);opacity:0}}'
         '.sk .spark{stroke-dasharray:28 200;animation-name:spark;opacity:0}'
         '@keyframes spark{0%,29%{stroke-dashoffset:28;opacity:0;animation-timing-function:ease-out}31%{opacity:1}46%,100%{stroke-dashoffset:-100;opacity:0}}'
-                                                          
         '.sk .win{animation-name:win}'
         '@keyframes win{0%{transform:scale(1);opacity:0}5%{transform:scale(1.25);opacity:1}14%{transform:scale(1);opacity:.85}'
         '30%{transform:scale(1.08);opacity:1}46%{transform:scale(1);opacity:.8}60%,100%{transform:scale(1);opacity:0}}'
-                                                   
         '.sk .shine{stroke-dasharray:9 200;animation-name:shine;opacity:0}'
         '@keyframes shine{0%,42%{stroke-dashoffset:9;opacity:0}44%{opacity:1}'
         '68%{stroke-dashoffset:-100;opacity:1}69%,100%{stroke-dashoffset:-100;opacity:0}}'
@@ -233,7 +227,6 @@ def strike_parts():
 
     parts = [css, defs, '<g class="sk">']
 
-                                                                                
     for n, a in enumerate([
         "M1336 215L1398 282M1412 212L1320 286",
         "M1162 345L1220 416M1237 345L1143 414",
@@ -468,8 +461,11 @@ def render_landing():
         '@media(max-width:1100px){.desktop{--u:min(calc(100vw / 1400), calc(100vh / 941))}}'
         '@media(max-width:850px){.desktop{--u:min(calc(100vw / 1100), calc(100vh / 941))}'
         '.desktop .row:nth-of-type(3)>div{flex:1 1 30%;min-width:0}}'
-        '@media(max-width:700px){.desktop{display:none}'
-        '.mobile{display:flex;flex-direction:column;gap:12px;padding:8px}}'
+        f'@media {MOBILE}{{.desktop{{display:none}}'
+        '.mobile{display:flex;flex-direction:column;gap:12px;padding:8px;max-width:600px;margin:auto}'
+        '.mobile{padding-top:calc(.09*min(100vw,600px) + 10px)}'
+        '.mobile>div:nth-child(2){position:fixed!important;top:0;left:0;right:0;z-index:10;background:#0c0828}'
+        '.mobile>div:nth-child(2)>div{max-width:600px;margin:auto}}'
         '@media(max-width:480px){.mobile{padding:5px;gap:8px}}'
         '</style>'
         f'<div class="desktop" style="background:url(data:image/svg+xml;base64,{bg}) center/cover no-repeat">'
@@ -479,13 +475,11 @@ def render_landing():
     )
 
 
-                                                                                
-
 def home_buttons():
     def go(p):
         st.query_params["page"] = p
 
-    s = 1075 / 850                                     
+    s = 1075 / 850
     items = [(f"h_{p}", p,
               f"calc(97vw - {(1625 - x) * s}*var(--u))", f"calc(1vh + {8 * s}*var(--u))",
               w * s, h * s)
@@ -504,7 +498,7 @@ def home_buttons():
                 f".st-key-{key} button{{background:transparent!important;border:0!important;"
                 "border-radius:14px!important;color:transparent!important}"
                 f".st-key-{key} button:hover{{background:rgba(255,255,255,.12)!important}}")
-    css += "@media(max-width:700px){[class*='st-key-h_']{display:none!important}}"
+    css += f"@media {MOBILE}{{[class*='st-key-h_']{{display:none!important}}}}"
     css += "@media(max-width:1100px){[class*='st-key-h_']:not(.st-key-h_btn){--u:min(calc(100vw / 1400),calc(100vh / 941))}}"
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
@@ -516,8 +510,6 @@ def show_home():
     render_landing()
     home_buttons()
 
-
-                                                                                
 
 PURPLE, LILAC = "#a94cf5", "#b98cff"
 
@@ -624,7 +616,7 @@ def analysis_page(history, board, algo, optimal_moves):
                 '<div class="h1">No Game Analysis Yet</div>'
                 '<div>There is no game data to analyze.<br>Play a game to view move-by-move analysis, '
                 'performance<br>metrics, and algorithm comparison.</div>'
-                '<a class="play" href="?page=game" target="_self">▶&nbsp; Play Game Now</a></div>')
+                '<a class="play" href="?page=game" target="_self">&#9654;&nbsp; Play Game Now</a></div>')
         return AN_CSS + (f'<div class="an">{head}<div class="layout none"><div>{left}</div>'
                          f'<div class="side">{overview}{summary}</div></div></div>')
 
@@ -736,6 +728,10 @@ AN_CSS = "<style>" + "".join([
     ".an .full>div{display:flex;flex-direction:column}",
     ".an .full>div>:last-child,.an .full .two>.panel{margin-bottom:0}",
     ".an .full .two,.an .full .side>.banner{flex:1}",
+    "@media(max-width:1100px){.an .layout,.an .two{grid-template-columns:minmax(0,1fr)}"
+    ".an .layout>div,.an .panel{min-width:0}"
+    ".an .algo{grid-template-columns:2.2em minmax(0,1fr)}.an .algo span{grid-column:2}"
+    ".an .ten{min-width:0;grid-template-columns:2.5em repeat(9,minmax(6.5em,1fr))}}",
 ]) + "</style>"
 
 
@@ -807,8 +803,6 @@ def wave_bg():
            f'preserveAspectRatio="none">{paths}</svg>')
     return _img(svg, "position:fixed;left:0;top:0;width:100vw;height:100vh")
 
-
-                                                                                
 
 ABOUT_ICONS = {
     "brain": "M16 5C11 0 4 4 7 9C1 10 1 19 7 20C4 27 11 33 16 28ZM18 5C23 0 30 4 27 9C33 10 33 19 27 20C30 27 23 33 18 28Z"
@@ -883,7 +877,7 @@ def about_page():
         f'{rows}</div><div class="box"><div class="t">{ic("pad")}The Game</div>{board}</div></div>'
         f'<div class="three">{feats}</div>'
         f'<div class="box built"><div class="t">{ic("code")}Built With</div>{chips}</div>'
-        '<div class="foot">AI &nbsp;•&nbsp; Search Algorithms &nbsp;•&nbsp; Game Strategy</div></div>')
+        '<div class="foot">AI &nbsp;&#8226;&nbsp; Search Algorithms &nbsp;&#8226;&nbsp; Game Strategy</div></div>')
 
 
 def how_page():
@@ -915,7 +909,7 @@ def how_page():
                "#1599ff", "#c9f4ff", 19),
         "0 0 420 185", "height:11em;max-width:45%;margin-right:3em")
 
-    steps = '<b class="next">»</b>'.join(
+    steps = '<b class="next">&raquo;</b>'.join(
         f'<div class="box step"><div class="t"><i class="num">{n}</i>{title}</div>'
         f'<div class="info"><i class="ico">{ic(pic, 2.6)}</i><span>{text}</span></div></div>'
         for n, (pic, title, text) in enumerate([
@@ -935,7 +929,7 @@ def how_page():
              "giving the same result faster.", "bolt", "Faster"),
         ])
 
-    flow = '<b class="next">➜</b>'.join(
+    flow = '<b class="next">&#10140;</b>'.join(
         f'<div class="turn">{pic}<span class="label {cls}">{label}</span></div>'
         for pic, cls, label in [
             (board(), "start", "Start"),
@@ -979,6 +973,10 @@ def how_page():
         ".hw .steps{flex-direction:column}.hw .step{flex:none}.hw .next{display:none}.hw .hero img{display:none}"
         ".hw .bottom{flex:none;grid-template-columns:1fr;grid-template-rows:auto}.hw .turn img{min-height:8em}}"
         "@media(max-width:480px){.hw .h1{font-size:2em}.hw .flow{flex-direction:column}}"
+        "@media(max-width:1100px){.hw>*{flex-shrink:0}.hw .flow{flex:none}.hw .turn{min-width:0}"
+        ".hw .turn img{flex:none!important;height:auto!important;min-height:0!important}}"
+        "@media(max-width:480px){.hw .flow{align-items:center}.hw .turn{flex:none;width:100%}"
+        ".hw .turn img{width:min(14em,70%)!important}}"
         "</style>")
 
     return (css + '<div class="hw">'
@@ -1012,7 +1010,7 @@ def side_bar():
                  tile(166, 64, 82, -12), O(166, 64, 22, "#c56bff", 11)],
                 "0 0 230 150", "width:100%;flex:1;min-height:0")
 
-    tips = "".join(f'<div class="tip"><i>✓</i><span>{t}</span></div>' for t in (
+    tips = "".join(f'<div class="tip"><i>&#10003;</i><span>{t}</span></div>' for t in (
         "Get three in a row to win.", "Block the AI from winning.",
         "Try both algorithms and compare."))
 
@@ -1075,7 +1073,7 @@ def win_strike(board, cells):
         "@media(prefers-reduced-motion:reduce){.beam,.halo,.head,.shine,.spark,.hot{animation:none}}"
         "</style>"
     )
-                                                                         
+
     defs = (
         "<defs>"
         f'<linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}">'
@@ -1091,7 +1089,6 @@ def win_strike(board, cells):
 
     out = [css, defs]
 
-                                              
     for n, (cx, cy) in enumerate(centres):
         if human:
             shape = f'<g filter="url(#f)">{X(cx, cy, 33, main, 15)}</g>' + X(cx, cy, 33, core, 5)
@@ -1136,14 +1133,72 @@ def saved_popup(n):
         ".sv:has(details[open]){display:none}"
         "@keyframes svlife{0%{opacity:0;transform:translateX(40px)}10%,85%{opacity:1;transform:none}"
         "100%{opacity:0;transform:translateX(40px);visibility:hidden}}"
-        "@media(max-width:700px){.sv{--u:1px;left:auto;right:10px;top:10px}}"
+        "@media(max-width:700px){.sv{--u:min(1px,.24vw);left:auto;right:10px;top:10px}}"
         "</style>")
     tag = "div" if n % 2 else "section"
     return (css + f'<{tag} class="sv">'
             + _img(tick, "width:calc(46*var(--u));height:calc(46*var(--u));flex:none")
             + '<div><b>Settings Saved Successfully</b><span>Your game preferences have been updated.</span></div>'
-              '<details><summary>×</summary></details>'
+              '<details><summary>&#215;</summary></details>'
             + f'</{tag}>')
+
+
+# group: (svg x, svg y, svg width, top, screen fraction). top is in units of --w
+HEADER   = {"logo": (60, 8, 320, .005, .6), "nav": (760, 8, 860, .14, 1)}
+GAME     = {"mid": (400, 110, 750, .24, 1), "right": (1170, 115, 485, 1.30, 1),
+            "side": (0, 765, 321, 2.89, .86)}
+SETTINGS = {"s-head": (525, 95, 510, .24, 1), "s-algo": (242, 334, 518, .62, .96),
+            "s-start": (803, 334, 518, 1.37, .96), "s-act": (479, 785, 603, 2.12, 1)}
+S_HEIGHTS = {"s-head": 185, "s-algo": 390, "s-start": 390, "s-act": 80}
+BUTTON_GROUP = {"reset": "side", "new_main": "side", "mm": "s-algo", "ab": "s-algo",
+                "hu": "s-start", "ai": "s-start", "dflt": "s-act", "save": "s-act"}
+
+
+def mobile_css(page, buttons):
+    groups = {**HEADER, **GAME, **SETTINGS}
+
+    def place(sel, x, y, w, h, group):
+        gx, gy, gw, top, frac = groups[group]
+        k = frac / gw
+        # header stays fixed at the top, everything else scrolls under it
+        stick = ("fixed!important;z-index:" + ("12" if sel.startswith(".st-key") else "11")
+                 if group in HEADER else "absolute")
+        return (f"{sel}{{position:{stick}!important;"
+                f"left:calc(50vw + {(x - gx) * k - frac / 2:.5f}*var(--w))!important;"
+                f"top:calc({top + (y - gy) * k:.5f}*var(--w))!important;"
+                f"width:calc({w * k:.5f}*var(--w))!important;"
+                f"height:calc({h * k:.5f}*var(--w))!important}}")
+
+    css = place(".g-logo", 60, 8, 320, 68, "logo") + place(".g-nav", 760, 8, 860, 68, "nav")
+    if page == "game":
+        css += (place(".g-mid", 400, 110, 750, 790, "mid")
+                + place(".g-right", 1170, 115, 485, 760, "right")
+                + place(".g-side", 0, 765, 321, 160, "side"))
+    if page == "settings":
+        for name, (x, y, w, _, _) in SETTINGS.items():
+            css += place(f".g-{name}", x, y, w, S_HEIGHTS[name], name)
+    for key, x, y, w, h, *_ in buttons:
+        group = BUTTON_GROUP.get(key, "nav" if key.startswith("n_") else "mid")
+        css += place(f".st-key-{key}", x, y, w, h, group)
+    height = {"game": 3.36, "settings": 2.3}.get(page)
+    if height:
+        css += f"[data-testid='stMainBlockContainer']{{min-height:calc({height}*var(--w))}}"
+
+    return (
+        "[class*='g-s-']{display:none!important}"
+        "@media(max-width:1100px){"
+        ":root{--w:min(100vw,600px)}"
+        "[class*='g-s-']{display:block!important}.g-s-desk,.sb{display:none!important}"
+        "[data-testid='stMainBlockContainer']{position:relative!important}"
+        "[data-testid='stVerticalBlock'],[data-testid='stLayoutWrapper'],"
+        "[data-testid='stElementContainer']:not([class*='st-key-']),"
+        "[data-testid='stMarkdown'],[data-testid='stMarkdownContainer']{position:static!important}"
+        ".topbar{height:calc(.23*var(--w))!important}"
+        ".an,.ab,.hw{top:calc(.23*var(--w))!important;overflow:auto!important}"
+        ".ab,.hw{font-size:clamp(12px,3.5vw,16px)!important}"
+        ".ab .top,.hw .bottom{flex:none!important}"
+        f"{css}}}"
+    )
 
 
 def render_game(page, restart, start_game, handle_click, optimal_moves):
@@ -1178,9 +1233,7 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
         restart()
 
     logo = logo_parts()
-
-    nav = nav_parts(page)
-
+    nav  = nav_parts(page)
 
     mid = [
         X(440, 147, 11, "#d9a0ff", 7), O(496, 147, 13, "#d9a0ff", 7),
@@ -1227,8 +1280,8 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
     else:
         status = {HUMAN: "You Win!", AI: "AI Wins!", "Draw": "Draw"}.get(result, "Your Turn")
     status_w = {"You Win!": 122, "AI Wins!": 118, "Draw": 72, "Your Turn": 134, "AI Turn": 105, "Press Start": 150}[status]
-    sx = 1416 - (47 + status_w) / 2                                    
-    last   = next((r for r in (s.comparison or []) if r["Algorithm"] == s.algo), None)
+    sx   = 1416 - (47 + status_w) / 2
+    last = next((r for r in (s.comparison or []) if r["Algorithm"] == s.algo), None)
 
     right = [
         R(1182, 128, 462, 212, 18, "#0f0a2e", "#342867"),
@@ -1271,7 +1324,6 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
             T(x+61, 814, s.score[key], 34, mid=True, weight=800),
         ]
 
-                                               
     buttons = [
         ("n_home",   780, 16, 120, 48, "R", go, ("home",)),
         ("n_play",   912, 16, 181, 48, "R", go, ("game",)),
@@ -1280,12 +1332,12 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
         ("n_set",   1451, 16, 160, 48, "R", go, ("settings",)),
     ]
 
-    art = [img(logo, (60, 8, 320, 68), "L"), img(nav, (760, 8, 860, 68), "R")]
+    art = [img(logo, (60, 8, 320, 68), "L", "logo"), img(nav, (760, 8, 860, 68), "R", "nav")]
 
     side_bg = side_bar() if page == "game" else ""
 
     if page == "game":
-        art += [img(mid, (400, 110, 750, 790), "C"), img(right, (1170, 115, 485, 760), "R")]
+        art += [img(mid, (400, 110, 750, 790), "C", "mid"), img(right, (1170, 115, 485, 760), "R", "right")]
         buttons += [(f"cell_{i}", *c, "C", handle_click, (i,)) for i, c in enumerate(cells)]
         buttons += [
             ("start",    646, 825, 272, 62, "C", start_game, ()),
@@ -1298,13 +1350,13 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
             R(30, 851, 260, 62, 18, "url(#g)", "#b45cff", 2),
             I("play", 91, 868, s=.85), T(132, 890, "New Game", 21, 106),
         ]
-        art.append(img(side_buttons, (0, 765, 321, 160), "L"))
+        art.append(img(side_buttons, (0, 765, 321, 160), "L", "side"))
 
     if page == "about":
         glow = ("<div style='position:fixed;inset:0;background:"
                 "radial-gradient(ellipse 22% 42% at 0% 70%,#3d1178 0,transparent 100%),"
                 "radial-gradient(ellipse 24% 36% at 100% 10%,#2e0d66 0,transparent 100%),#070320'></div>")
-        bar = ("<div style='position:fixed;left:0;top:0;width:100vw;height:calc(85*var(--u));"
+        bar = ("<div class='topbar' style='position:fixed;left:0;top:0;width:100vw;height:calc(85*var(--u));"
                "background:#0c0828;border-bottom:2px solid #4b2a8c'></div>")
         art = [glow, bar] + art
         art.append(about_page())
@@ -1314,7 +1366,10 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
 
     if page == "settings":
         art = [wave_bg()] + art
-        art.append(img(settings_art(s.draft_algo, s.draft_starter), (215, 95, 1132, 770), "C"))
+        parts = settings_art(s.draft_algo, s.draft_starter)
+        art.append(img(parts, (215, 95, 1132, 770), "C", "s-desk"))
+        art += [img(parts, (x, y, w, S_HEIGHTS[name]), "C", name)
+                for name, (x, y, w, _, _) in SETTINGS.items()]
         buttons += [
             ("mm",   263, 450, 475, 116, "C", pick, ("draft_algo",    "Minimax")),
             ("ab",   262, 584, 477, 118, "C", pick, ("draft_algo",    "Alpha-Beta")),
@@ -1351,13 +1406,17 @@ def render_game(page, restart, start_game, handle_click, optimal_moves):
         "[data-testid='stMainBlockContainer']{padding:0!important;max-width:100%!important}"
         "body,html{overflow-x:hidden}"
         f"{css}"
+        ".topbar{z-index:10!important}.g-logo,.g-nav{z-index:11!important}"
+        "[class*='st-key-n_']{z-index:12!important}"
         f"{inner}{{width:100%!important;height:100%!important;margin:0!important;padding:0!important}}"
         f"{keys}{{width:100%!important;height:100%!important;min-height:0!important;"
         "margin:0!important;padding:0!important;background:transparent!important;"
         "border:0!important;border-radius:14px!important;color:transparent!important;cursor:pointer}"
         f"{hover}{{background:rgba(255,255,255,.12)!important}}"
+        f"{mobile_css(page, buttons)}"
         "</style>"
-        "<div style='position:fixed;left:0;top:0;width:100vw;height:calc(85*var(--u));background:#0c0828;border-bottom:2px solid #4b2a8c;z-index:10'></div>"
+        "<div class='topbar' style='position:fixed;left:0;top:0;width:100vw;height:calc(85*var(--u));"
+        "background:#0c0828;border-bottom:2px solid #4b2a8c;z-index:10'></div>"
         + side_bg
         + "".join(art),
         unsafe_allow_html=True,
